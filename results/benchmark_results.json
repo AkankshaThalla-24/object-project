@@ -1,0 +1,50 @@
+{
+  "yolov8x-pytorch": {
+    "avg_ms": 305.39,
+    "p50_ms": 299.6,
+    "p95_ms": 328.1,
+    "fps": 3.27,
+    "total_images": 13,
+    "total_detections": 85
+  },
+  "yolov8x-onnx": {
+    "avg_ms": 808.12,
+    "p50_ms": 786.16,
+    "p95_ms": 940.76,
+    "fps": 1.24,
+    "total_images": 13,
+    "total_detections": 87
+  },
+  "yolov8x-torchscript": {
+    "avg_ms": 559.84,
+    "p50_ms": 498.56,
+    "p95_ms": 865.36,
+    "fps": 1.79,
+    "total_images": 13,
+    "total_detections": 87
+  },
+  "rtdetr-l-pytorch": {
+    "avg_ms": 423.61,
+    "p50_ms": 403.9,
+    "p95_ms": 529.4,
+    "fps": 2.36,
+    "total_images": 13,
+    "total_detections": 82
+  },
+  "rtdetr-l-onnx": {
+    "avg_ms": 459.02,
+    "p50_ms": 411.76,
+    "p95_ms": 620.88,
+    "fps": 2.18,
+    "total_images": 13,
+    "total_detections": 85
+  },
+  "rtdetr-l-torchscript": {
+    "avg_ms": 504.5,
+    "p50_ms": 495.58,
+    "p95_ms": 556.62,
+    "fps": 1.98,
+    "total_images": 13,
+    "total_detections": 85
+  }
+}

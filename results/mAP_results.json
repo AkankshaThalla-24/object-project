@@ -1,0 +1,40 @@
+{
+  "yolov8x-pytorch": {
+    "mAP_50_95": 0.1716,
+    "mAP_50": 0.3719,
+    "mAP_75": 0.1237,
+    "mAP_small": -1.0,
+    "mAP_medium": 0.1261,
+    "mAP_large": 0.235
+  },
+  "yolov8x-onnx": {
+    "mAP_50_95": 0.1714,
+    "mAP_50": 0.3704,
+    "mAP_75": 0.1256,
+    "mAP_small": -1.0,
+    "mAP_medium": 0.1179,
+    "mAP_large": 0.2378
+  },
+  "yolov8x-torchscript": {
+    "mAP_50_95": 0.1714,
+    "mAP_50": 0.3704,
+    "mAP_75": 0.1256,
+    "mAP_small": -1.0,
+    "mAP_medium": 0.1179,
+    "mAP_large": 0.2378
+  },
+  "rtdetr-l-pytorch": {
+    "mAP_50_95": 0.1481,
+    "mAP_50": 0.2975,
+    "mAP_75": 0.1159,
+    "mAP_small": -1.0,
+    "mAP_medium": 0.0908,
+    "mAP_large": 0.2509
+  },
+  "rtdetr-l-onnx": {
+    "note": "RT-DETR ONNX/TorchScript postprocessing incompatible on CPU (out-of-range class IDs / degenerate coordinates). Use .pt for mAP evaluation."
+  },
+  "rtdetr-l-torchscript": {
+    "note": "RT-DETR ONNX/TorchScript postprocessing incompatible on CPU (out-of-range class IDs / degenerate coordinates). Use .pt for mAP evaluation."
+  }
+}
