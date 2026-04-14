@@ -31,16 +31,16 @@ A course project benchmarking two COCO-pretrained object detection models — **
 
 ## Results
 
-### GPU Benchmark (NVIDIA A100 · CUDA 12.8)
+### GPU Benchmark (Google Colab GPU · CUDA)
 
 | Model | Backend | Avg (ms) | P50 (ms) | P95 (ms) | FPS | Speedup vs PyTorch |
 |-------|---------|----------|----------|----------|-----|-------------------|
-| YOLOv8x | PyTorch | 13.5 | 13.1 | 15.3 | 74.1 | baseline |
-| YOLOv8x | ONNX-CUDA | 12.4 | 12.3 | 13.0 | 80.7 | 1.1x |
-| YOLOv8x | TensorRT FP16 | 5.8 | 5.7 | 6.2 | 173.2 | **2.3x** |
-| RT-DETR-l | PyTorch | 39.2 | 38.8 | 41.5 | 25.5 | baseline |
-| RT-DETR-l | ONNX-CUDA | 12.3 | 12.2 | 13.1 | 81.1 | 3.2x |
-| RT-DETR-l | TensorRT FP16 | 6.0 | 5.9 | 6.5 | 167.5 | **6.6x** |
+| YOLOv8x | PyTorch | 80.4 | 80.4 | 81.6 | 12.4 | baseline |
+| YOLOv8x | ONNX-CUDA | 80.9 | 81.0 | 82.3 | 12.4 | ~1.0x |
+| YOLOv8x | TensorRT FP16 | 20.1 | 20.1 | 20.6 | 49.8 | **4.0x** |
+| RT-DETR-l | PyTorch | 54.0 | 53.9 | 55.8 | 18.5 | baseline |
+| RT-DETR-l | ONNX-CUDA | 44.9 | 44.8 | 46.0 | 22.3 | 1.2x |
+| RT-DETR-l | TensorRT FP16 | 11.9 | 11.9 | 12.2 | 83.8 | **4.5x** |
 
 ### Local CPU Benchmark (Apple M2 · no GPU)
 
@@ -61,12 +61,12 @@ A course project benchmarking two COCO-pretrained object detection models — **
 |-------|---------|-----------|--------|---------|
 | YOLOv8x | PyTorch | 0.1716 | 0.3719 | 0.1237 |
 | YOLOv8x | ONNX-CUDA | 0.1714 | 0.3704 | 0.1256 |
-| YOLOv8x | TensorRT FP16 | 0.1716 | 0.3719 | 0.1237 |
+| YOLOv8x | TensorRT FP16 | 0.1716 | 0.3746 | 0.1256 |
 | RT-DETR-l | PyTorch | 0.1481 | 0.2975 | 0.1159 |
-| RT-DETR-l | ONNX-CUDA | 0.1481 | 0.2975 | 0.1159 |
-| RT-DETR-l | TensorRT FP16 | 0.1481 | 0.2975 | 0.1159 |
+| RT-DETR-l | ONNX-CUDA | N/A | N/A | N/A |
+| RT-DETR-l | TensorRT FP16 | N/A | N/A | N/A |
 
-> TensorRT FP16 preserves accuracy — the FP16 precision difference has negligible effect on mAP compared to the PyTorch baseline.
+> YOLOv8x accuracy is consistent across all backends (mAP@.5 within 0.003). RT-DETR ONNX-CUDA and TensorRT FP16 produced no valid predictions on GPU — a known postprocessing incompatibility in the Ultralytics export pipeline for the ONNX/TensorRT RT-DETR variant.
 
 ---
 
@@ -234,8 +234,9 @@ python convert_annotations.py path/to/label_studio_export.json
 
 ## Key Findings
 
-- **TensorRT FP16 delivers the largest speedup**: 2.3x for YOLOv8x and 6.6x for RT-DETR-l compared to PyTorch on A100
-- **ONNX-CUDA is more modest**: 1.1x for YOLOv8x but 3.2x for RT-DETR-l — the PyTorch RT-DETR implementation has significant overhead the ONNX runtime avoids
-- **Accuracy is preserved**: TensorRT FP16 matches PyTorch mAP exactly; ONNX-CUDA differs by less than 0.002 mAP@.5
-- **YOLOv8x outperforms RT-DETR-l on this dataset**: mAP@.5 of 0.3719 vs 0.2975 — likely because YOLOv8x was better tuned for the traffic/dashcam domain at COCO scale
-- **Low absolute mAP is expected**: only 13 annotated frames with dense small-object traffic scenes; the relative comparisons between backends are the meaningful metric
+- **TensorRT FP16 delivers the largest speedup**: 4.0x for YOLOv8x and 4.5x for RT-DETR-l compared to PyTorch baseline
+- **ONNX-CUDA shows minimal benefit for YOLOv8x** (~1.0x) but a moderate improvement for RT-DETR-l (1.2x) — the PyTorch RT-DETR implementation has more overhead than YOLOv8x's
+- **YOLOv8x accuracy is consistent across all backends**: mAP@.5 stays within 0.003 across PyTorch, ONNX-CUDA, and TensorRT FP16, confirming FP16 quantization has negligible impact
+- **RT-DETR ONNX/TensorRT exports produce no valid predictions on GPU**: a known postprocessing incompatibility in the Ultralytics export pipeline; mAP can only be measured with the PyTorch backend for RT-DETR
+- **YOLOv8x outperforms RT-DETR-l on this dataset**: mAP@.5 of 0.3719 vs 0.2975 — likely due to better calibration for traffic/dashcam scenes at COCO scale
+- **Low absolute mAP is expected**: only 13 annotated frames with dense small-object traffic; relative comparisons between backends are the meaningful metric

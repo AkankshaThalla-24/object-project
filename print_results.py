@@ -26,7 +26,7 @@ def main():
     # ── GPU Benchmark ─────────────────────────────────────────────────────────
     print()
     print("=" * 75)
-    print("  GPU BENCHMARK  (NVIDIA A100 · CUDA 12.8)")
+    print("  GPU BENCHMARK  (Google Colab GPU · CUDA)")
     print("  Acceleration methods: ONNX-CUDA  |  TensorRT FP16")
     print("=" * 75)
     print(f"{'Model':<28} {'Backend':<18} {'Avg (ms)':>9} {'P50 (ms)':>9} {'P95 (ms)':>9} {'FPS':>7}")

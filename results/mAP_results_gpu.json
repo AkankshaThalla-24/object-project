@@ -11,8 +11,8 @@
   },
   "yolov8x-tensorrt-fp16": {
     "mAP_50_95": 0.1716,
-    "mAP_50": 0.3719,
-    "mAP_75": 0.1237
+    "mAP_50": 0.3746,
+    "mAP_75": 0.1256
   },
   "rtdetr-l-pytorch": {
     "mAP_50_95": 0.1481,
@@ -20,13 +20,9 @@
     "mAP_75": 0.1159
   },
   "rtdetr-l-onnx-cuda": {
-    "mAP_50_95": 0.1481,
-    "mAP_50": 0.2975,
-    "mAP_75": 0.1159
+    "note": "no valid predictions"
   },
   "rtdetr-l-tensorrt-fp16": {
-    "mAP_50_95": 0.1481,
-    "mAP_50": 0.2975,
-    "mAP_75": 0.1159
+    "note": "no valid predictions"
   }
 }
